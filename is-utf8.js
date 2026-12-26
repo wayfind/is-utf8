@@ -1,6 +1,9 @@
 
 exports = module.exports = function(bytes)
 {
+    if (!(bytes instanceof Uint8Array) && !(typeof Buffer !== 'undefined' && Buffer.isBuffer(bytes))) {
+        return false;
+    }
     var i = 0;
     while(i < bytes.length)
     {
